@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Rede Social - Estilo Orkut</title>
+    <style>
+        /* Estilo base inspirado no Orkut */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #c1d5f0 0%, #a9c0e3 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        /* Container principal */
+        .main-container {
+            max-width: 550px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Top bar com botão home e foto de perfil */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #2c3e6d;
+            padding: 12px 20px;
+            border-radius: 12px 12px 0 0;
+            margin-bottom: 2px;
+        }
+
+        .btn-home {
+            background: #ff9800;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .btn-home:hover {
+            background: #e68900;
+            transform: translateY(-1px);
+        }
+
+        /* Foto de perfil miniatura no canto direito */
+        .profile-thumb {
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .profile-thumb:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-thumb img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            background: #f0f2f5;
+        }
+
+        .default-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #c1d5f0;
+            border: 2px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Header com título */
+        .header-orkut {
+            background: #2c3e6d;
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+        }
+
+        .header-orkut h1 {
+            font-size: 28px;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        .header-orkut p {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        /* Card principal */
+        .card-orkut {
+            background: white;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            overflow: hidden;
+            padding: 25px;
+        }
+
+        /* Formulários */
+        #form-editar, #dados-perfil {
+            background: white;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+            color: #1e3a5f;
+            font-size: 13px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 20px;
+            box-sizing: border-box;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            background: #fefefa;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2c3e6d;
+            box-shadow: 0 0 0 2px rgba(44,62,109,0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            height: 80px;
+            border-radius: 15px;
+        }
+
+        /* Botões */
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .btn-save {
+            background: #2c6e9e;
+            color: white;
+            border-bottom: 3px solid #1a4b6e;
+        }
+
+        .btn-save:hover {
+            background: #1e5a85;
+            transform: translateY(-1px);
+        }
+
+        .btn-cancel {
+            background: #e2e8f0;
+            color: #2c3e6d;
+            border-bottom: 3px solid #cbd5e0;
+        }
+
+        .btn-cancel:hover {
+            background: #cbd5e0;
+        }
+
+        .btn-edit {
+            background: #ff9800;
+            color: white;
+            border-bottom: 3px solid #c66900;
+        }
+
+        .btn-edit:hover {
+            background: #e68900;
+        }
+
+        /* Foto de perfil grande */
+        #img-perfil {
+            display: block;
+            margin: 0 auto 20px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #2c6e9e;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            background: #f0f2f5;
+        }
+
+        #nome-exibido {
+            text-align: center;
+            font-size: 26px;
+            color: #1e3a5f;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        #bio-exibida {
+            text-align: center;
+            color: #4a5568;
+            background: #f7fafc;
+            padding: 12px;
+            border-radius: 25px;
+            border-left: 4px solid #2c6e9e;
+            font-style: italic;
+            margin: 15px 0;
+        }
+
+        /* Preview da foto */
+        #preview-foto {
+            display: flex;
+            justify-content: center;
+            margin: 12px 0;
+        }
+
+        #preview-foto img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #2c6e9e;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .separator {
+            height: 3px;
+            background: linear-gradient(90deg, #2c6e9e, #c1d5f0, #2c6e9e);
+            margin: 15px 0;
+            border-radius: 3px;
+        }
+
+        .info-text {
+            font-size: 12px;
+            text-align: center;
+            color: #5a6e8a;
+            margin-top: 15px;
+        }
+
+        /* Modal para edição rápida ao clicar na miniatura */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 50px auto;
+            padding: 25px;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 20px;
+            position: relative;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 10px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        .modal h3 {
+            color: #2c3e6d;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <!-- Barra superior com botão Home e foto de perfil no canto direito -->
+    <div class="top-bar">
+        <button class="btn-home" onclick="voltarParaHome()">
+            🏠 Home
+        </button>
+        <div class="profile-thumb" onclick="abrirModalEdicaoRapida()" title="Clique para editar perfil">
+            <div id="thumb-foto-container">
+                <img id="thumb-foto" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45' height='45' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23c1d5f0'/%3E%3Ctext x='50' y='67' text-anchor='middle' font-size='40' fill='%23666'%3E👤%3C/text%3E%3C/svg%3E" alt="Perfil">
+            </div>
+        </div>
+    </div>
+
+    <div class="card-orkut">
+        <!-- Formulário de edição -->
+        <div id="form-editar">
+            <div style="text-align: center; margin-bottom: 10px;">
+                <span style="background:#2c6e9e; color:white; padding:4px 12px; border-radius:30px; font-size:12px;">✏️ editar perfil</span>
+            </div>
+            <label>📸 Escolher foto (do computador):</label>
+            <input type="file" id="input-arquivo" accept="image/*">
+            <div id="preview-foto" style="margin-top: 8px;"></div>
+            
+            <label>👤 Nome:</label>
+            <input type="text" id="novo-nome" placeholder="Digite seu nome completo">
+            
+            <label>📝 Bio / mensagem:</label>
+            <textarea id="nova-bio" placeholder="Fale sobre você..."></textarea>
+            
+            <button class="btn btn-save" onclick="salvarPerfil()">💾 Salvar alterações</button>
+            <button class="btn btn-cancel" onclick="cancelarEdicao()">❌ Cancelar</button>
+            <div class="info-text">☆ seu perfil será salvo no navegador ☆</div>
+        </div>
+
+        <!-- Visualização do perfil -->
+        <div id="dados-perfil" style="display: none;">
+            <img id="img-perfil" src="" alt="Foto de perfil">
+            <h3 id="nome-exibido"></h3>
+            <div class="separator"></div>
+            <p id="bio-exibida"></p>
+            <button class="btn btn-edit" onclick="editarPerfil()">✏️ Editar Perfil</button>
+            <div class="info-text">★ comunidade do estilo ★</div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal para edição rápida ao clicar na miniatura -->
+<div id="modal-editar" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="fecharModal()">&times;</span>
+        <h3>✏️ Editar Perfil</h3>
+        <label>📸 Nova foto:</label>
+        <input type="file" id="modal-input-arquivo" accept="image/*">
+        <div id="modal-preview" style="margin: 10px 0; text-align: center;"></div>
+        
+        <label>👤 Nome:</label>
+        <input type="text" id="modal-novo-nome" placeholder="Digite seu nome">
+        
+        <label>📝 Bio:</label>
+        <textarea id="modal-nova-bio" placeholder="Digite sua bio" rows="3"></textarea>
+        
+        <button class="btn btn-save" onclick="salvarDoModal()" style="margin-top: 10px;">💾 Salvar</button>
+        <button class="btn btn-cancel" onclick="fecharModal()" style="margin-top: 5px;">Cancelar</button>
+    </div>
+</div>
+
+<script>
+    // Função para voltar para home.html
+    function voltarParaHome() {
+        window.location.href = 'home.html';
+    }
+
+    // Atualizar a foto miniatura no canto direito
+    function atualizarMiniatura(fotoUrl) {
+        const thumbImg = document.getElementById('thumb-foto');
+        if (fotoUrl && fotoUrl !== '') {
+            thumbImg.src = fotoUrl;
+        } else {
+            thumbImg.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45' height='45' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23c1d5f0'/%3E%3Ctext x='50' y='67' text-anchor='middle' font-size='40' fill='%23666'%3E👤%3C/text%3E%3C/svg%3E";
+        }
+    }
+
+    // Carregar dados ao iniciar
+    window.onload = function() {
+        const fotoSalva = localStorage.getItem('feward_foto');
+        const nomeSalvo = localStorage.getItem('feward_nome');
+        const bioSalva = localStorage.getItem('feward_bio');
+
+        // Atualiza miniatura
+        atualizarMiniatura(fotoSalva);
+
+        if (fotoSalva || nomeSalvo || bioSalva) {
+            document.getElementById('img-perfil').src = fotoSalva || 'https://via.placeholder.com/150?text=Sem+Foto';
+            document.getElementById('nome-exibido').innerText = nomeSalvo || 'Sem nome';
+            document.getElementById('bio-exibida').innerText = bioSalva || 'Sem bio :(';
+            document.getElementById('dados-perfil').style.display = 'block';
+            document.getElementById('form-editar').style.display = 'none';
+        } else {
+            document.getElementById('form-editar').style.display = 'block';
+            document.getElementById('dados-perfil').style.display = 'none';
+        }
+
+        // Preview da imagem no formulário principal
+        const inputArquivo = document.getElementById('input-arquivo');
+        inputArquivo.addEventListener('change', function(event) {
+            const previewDiv = document.getElementById('preview-foto');
+            previewDiv.innerHTML = '';
+
+            if (event.target.files && event.target.files[0]) {
+                const leitor = new FileReader();
+                leitor.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.style.width = '90px';
+                    img.style.height = '90px';
+                    img.style.borderRadius = '50%';
+                    img.style.objectFit = 'cover';
+                    img.style.border = '3px solid #2c6e9e';
+                    previewDiv.appendChild(img);
+                };
+                leitor.readAsDataURL(event.target.files[0]);
+            }
+        });
+
+        // Preview no modal
+        const modalInput = document.getElementById('modal-input-arquivo');
+        modalInput.addEventListener('change', function(event) {
+            const previewDiv = document.getElementById('modal-preview');
+            previewDiv.innerHTML = '';
+
+            if (event.target.files && event.target.files[0]) {
+                const leitor = new FileReader();
+                leitor.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.style.width = '80px';
+                    img.style.height = '80px';
+                    img.style.borderRadius = '50%';
+                    img.style.objectFit = 'cover';
+                    img.style.border = '3px solid #2c6e9e';
+                    previewDiv.appendChild(img);
+                };
+                leitor.readAsDataURL(event.target.files[0]);
+            }
+        });
+    };
+
+    function salvarPerfil() {
+        const nome = document.getElementById('novo-nome').value.trim();
+        const bio = document.getElementById('nova-bio').value.trim();
+        const arquivoInput = document.getElementById('input-arquivo');
+        
+        if (nome === '') {
+            alert('🤍 Por favor, digite seu nome para continuar!');
+            return;
+        }
+
+        let fotoBase64 = localStorage.getItem('feward_foto') || '';
+
+        if (arquivoInput.files && arquivoInput.files[0]) {
+            const leitor = new FileReader();
+            leitor.onload = function(e) {
+                fotoBase64 = e.target.result;
+                localStorage.setItem('feward_foto', fotoBase64);
+                finalizarSalvamento(nome, bio, fotoBase64);
+            };
+            leitor.readAsDataURL(arquivoInput.files[0]);
+        } else {
+            finalizarSalvamento(nome, bio, fotoBase64);
+        }
+
+        function finalizarSalvamento(nome, bio, foto) {
+            const imgPerfil = document.getElementById('img-perfil');
+            if (imgPerfil) {
+                imgPerfil.src = foto || 'https://via.placeholder.com/150?text=Sem+Foto';
+            }
+            
+            document.getElementById('nome-exibido').innerText = nome || 'Amigo Orkutiano';
+            document.getElementById('bio-exibida').innerText = bio || '✨ feliz na minha rede social ✨';
+            
+            localStorage.setItem('feward_nome', nome);
+            localStorage.setItem('feward_bio', bio);
+            
+            // Atualiza miniatura
+            atualizarMiniatura(foto);
+            
+            document.getElementById('form-editar').style.display = 'none';
+            document.getElementById('dados-perfil').style.display = 'block';
+            
+            document.getElementById('novo-nome').value = '';
+            document.getElementById('nova-bio').value = '';
+            document.getElementById('input-arquivo').value = '';
+            document.getElementById('preview-foto').innerHTML = '';
+        }
+    }
+
+    function editarPerfil() {
+        let nomeAtual = document.getElementById('nome-exibido').innerText;
+        let bioAtual = document.getElementById('bio-exibida').innerText;
+        
+        if (nomeAtual === 'Sem nome' || nomeAtual === 'Amigo Orkutiano') nomeAtual = '';
+        if (bioAtual === 'Sem bio :(' || bioAtual === '✨ feliz na minha rede social ✨') bioAtual = '';
+        
+        document.getElementById('novo-nome').value = nomeAtual;
+        document.getElementById('nova-bio').value = bioAtual;
+        
+        const fotoAtual = localStorage.getItem('feward_foto');
+        const previewDiv = document.getElementById('preview-foto');
+        if (fotoAtual && previewDiv) {
+            previewDiv.innerHTML = ''; 
+            const imgPreview = document.createElement('img');
+            imgPreview.src = fotoAtual;
+            imgPreview.style.width = '90px';
+            imgPreview.style.height = '90px';
+            imgPreview.style.borderRadius = '50%';
+            imgPreview.style.objectFit = 'cover';
+            imgPreview.style.border = '3px solid #2c6e9e';
+            previewDiv.appendChild(imgPreview);
+        } else {
+            previewDiv.innerHTML = '';
+        }
+        
+        document.getElementById('form-editar').style.display = 'block';
+        document.getElementById('dados-perfil').style.display = 'none';
+    }
+
+    function cancelarEdicao() {
+        if (localStorage.getItem('feward_nome')) {
+            document.getElementById('form-editar').style.display = 'none';
+            document.getElementById('dados-perfil').style.display = 'block';
+            
+            const fotoSalva = localStorage.getItem('feward_foto');
+            const nomeSalvo = localStorage.getItem('feward_nome');
+            const bioSalva = localStorage.getItem('feward_bio');
+            if (nomeSalvo) {
+                document.getElementById('img-perfil').src = fotoSalva || 'https://via.placeholder.com/150?text=Sem+Foto';
+                document.getElementById('nome-exibido').innerText = nomeSalvo;
+                document.getElementById('bio-exibida').innerText = bioSalva || 'Sem bio';
+            }
+        } else {
+            document.getElementById('novo-nome').value = '';
+            document.getElementById('nova-bio').value = '';
+            document.getElementById('input-arquivo').value = '';
+            document.getElementById('preview-foto').innerHTML = '';
+        }
+    }
+
+    // Funções do modal
+    function abrirModalEdicaoRapida() {
+        const modal = document.getElementById('modal-editar');
+        const nomeAtual = localStorage.getItem('feward_nome') || '';
+        const bioAtual = localStorage.getItem('feward_bio') || '';
+        
+        document.getElementById('modal-novo-nome').value = nomeAtual;
+        document.getElementById('modal-nova-bio').value = bioAtual;
+        document.getElementById('modal-input-arquivo').value = '';
+        document.getElementById('modal-preview').innerHTML = '';
+        
+        const fotoAtual = localStorage.getItem('feward_foto');
+        if (fotoAtual) {
+            const previewDiv = document.getElementById('modal-preview');
+            const imgPreview = document.createElement('img');
+            imgPreview.src = fotoAtual;
+            imgPreview.style.width = '80px';
+            imgPreview.style.height = '80px';
+            imgPreview.style.borderRadius = '50%';
+            imgPreview.style.objectFit = 'cover';
+            imgPreview.style.border = '3px solid #2c6e9e';
+            previewDiv.appendChild(imgPreview);
+        }
+        
+        modal.style.display = 'block';
+    }
+
+    function fecharModal() {
+        document.getElementById('modal-editar').style.display = 'none';
+    }
+
+    function salvarDoModal() {
+        const nome = document.getElementById('modal-novo-nome').value.trim();
+        const bio = document.getElementById('modal-nova-bio').value.trim();
+        const arquivoInput = document.getElementById('modal-input-arquivo');
+        
+        if (nome === '') {
+            alert('🤍 Por favor, digite seu nome!');
+            return;
+        }
+        
+        let fotoBase64 = localStorage.getItem('feward_foto') || '';
+        
+        if (arquivoInput.files && arquivoInput.files[0]) {
+            const leitor = new FileReader();
+            leitor.onload = function(e) {
+                fotoBase64 = e.target.result;
+                localStorage.setItem('feward_foto', fotoBase64);
+                finalizarModal(nome, bio, fotoBase64);
+            };
+            leitor.readAsDataURL(arquivoInput.files[0]);
+        } else {
+            finalizarModal(nome, bio, fotoBase64);
+        }
+        
+        function finalizarModal(nome, bio, foto) {
+            document.getElementById('img-perfil').src = foto || 'https://via.placeholder.com/150?text=Sem+Foto';
+            document.getElementById('nome-exibido').innerText = nome;
+            document.getElementById('bio-exibida').innerText = bio || '✨ feliz na minha rede social ✨';
+            
+            localStorage.setItem('feward_nome', nome);
+            localStorage.setItem('feward_bio', bio);
+            
+            atualizarMiniatura(foto);
+            
+            document.getElementById('form-editar').style.display = 'none';
+            document.getElementById('dados-perfil').style.display = 'block';
+            
+            fecharModal();
+        }
+    }
+
+    // Fechar modal clicando fora
+    window.onclick = function(event) {
+        const modal = document.getElementById('modal-editar');
+        if (event.target == modal) {
+            fecharModal();
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,464 @@
+=<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feward - Login e Cadastro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: rgb(255, 255, 255);
+            width: 420px;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        input[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        input[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+        .toggle-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .toggle-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .toggle-link a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            color: #27ae60;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-hidden {
+            display: none;
+        }
+
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .social-login {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .social-btn {
+            width: 100%;
+            padding: 10px;
+            background: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .social-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .password-requirements {
+            font-size: 11px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        /* Loading spinner */
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Formulário de Login -->
+        <div id="loginFormContainer">
+            <h2>Login Feward</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <input type="text" id="loginPerfil" name="perfil" placeholder="Perfil / Usuário" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="loginSenha" name="senha" placeholder="Senha" required>
+                </div>
+                <div id="loginErrorMsg" class="error-message"></div>
+                <div class="loading" id="loginLoading">
+                    <div class="spinner"></div>
+                </div>
+                <input type="submit" value="Entrar">
+            </form>
+            <div class="toggle-link">
+                <a onclick="toggleForms()">Não tem uma conta? Cadastre-se</a>
+            </div>
+            <hr>
+            <div class="social-login">
+                <button class="social-btn" onclick="alert('Login com Google em desenvolvimento')">
+                    📱 Entrar com Google
+                </button>
+            </div>
+        </div>
+
+        <!-- Formulário de Cadastro -->
+        <div id="registerFormContainer" class="form-hidden">
+            <h2>Criar Conta</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <input type="text" id="regNome" name="nome" placeholder="Nome completo" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="regEmail" name="email" placeholder="E-mail" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="regPerfil" name="perfil" placeholder="Perfil de usuário" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="regSenha" name="senha" placeholder="Senha" required>
+                    <div class="password-requirements">Mínimo 6 caracteres</div>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="regConfirmSenha" name="confirmar_senha" placeholder="Confirmar senha" required>
+                </div>
+                <div id="registerErrorMsg" class="error-message"></div>
+                <div id="registerSuccessMsg" class="success-message"></div>
+                <div class="loading" id="registerLoading">
+                    <div class="spinner"></div>
+                </div>
+                <input type="submit" value="Criar Conta">
+            </form>
+            <div class="toggle-link">
+                <a onclick="toggleForms()">Já tem uma conta? Faça login</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Alternar entre formulários de login e cadastro
+        function toggleForms() {
+            const loginContainer = document.getElementById('loginFormContainer');
+            const registerContainer = document.getElementById('registerFormContainer');
+            
+            if (loginContainer.classList.contains('form-hidden')) {
+                loginContainer.classList.remove('form-hidden');
+                registerContainer.classList.add('form-hidden');
+            } else {
+                loginContainer.classList.add('form-hidden');
+                registerContainer.classList.remove('form-hidden');
+            }
+            
+            // Limpar mensagens de erro ao alternar
+            document.getElementById('loginErrorMsg').style.display = 'none';
+            document.getElementById('registerErrorMsg').style.display = 'none';
+            document.getElementById('registerSuccessMsg').style.display = 'none';
+        }
+
+        // Função para salvar usuário logado
+        function setLoggedUser(userData) {
+            localStorage.setItem('fewardCurrentUser', JSON.stringify(userData));
+        }
+
+        // Função para redirecionar para home.html
+        function redirectToHome() {
+            window.location.href = 'home.html';
+        }
+
+        // Validação do Login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const perfil = document.getElementById('loginPerfil').value;
+            const senha = document.getElementById('loginSenha').value;
+            const errorMsg = document.getElementById('loginErrorMsg');
+            const loading = document.getElementById('loginLoading');
+            const submitBtn = this.querySelector('input[type="submit"]');
+            
+            // Validar campos
+            if (perfil.trim() === '' || senha.trim() === '') {
+                errorMsg.style.display = 'block';
+                errorMsg.textContent = 'Por favor, preencha todos os campos!';
+                return;
+            }
+            
+            // Mostrar loading
+            loading.classList.add('active');
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.6';
+            errorMsg.style.display = 'none';
+            
+            // Simular delay de processamento
+            setTimeout(() => {
+                // Verificar se o usuário existe no localStorage
+                const users = JSON.parse(localStorage.getItem('fewardUsers') || '[]');
+                const user = users.find(u => (u.perfil === perfil || u.email === perfil) && u.senha === senha);
+                
+                if (user) {
+                    // Salvar usuário logado
+                    setLoggedUser({
+                        id: user.id,
+                        nome: user.nome,
+                        email: user.email,
+                        perfil: user.perfil
+                    });
+                    
+                    // Redirecionar para home.html
+                    redirectToHome();
+                } else {
+                    // Esconder loading
+                    loading.classList.remove('active');
+                    submitBtn.disabled = false;
+                    submitBtn.style.opacity = '1';
+                    
+                    errorMsg.style.display = 'block';
+                    errorMsg.textContent = 'Perfil/e-mail ou senha incorretos!';
+                }
+            }, 1000);
+        });
+
+        // Validação do Cadastro
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nome = document.getElementById('regNome').value;
+            const email = document.getElementById('regEmail').value;
+            const perfil = document.getElementById('regPerfil').value;
+            const senha = document.getElementById('regSenha').value;
+            const confirmSenha = document.getElementById('regConfirmSenha').value;
+            const errorMsg = document.getElementById('registerErrorMsg');
+            const successMsg = document.getElementById('registerSuccessMsg');
+            const loading = document.getElementById('registerLoading');
+            const submitBtn = this.querySelector('input[type="submit"]');
+            
+            // Validar campos vazios
+            if (nome.trim() === '' || email.trim() === '' || perfil.trim() === '' || senha.trim() === '' || confirmSenha.trim() === '') {
+                errorMsg.style.display = 'block';
+                errorMsg.textContent = 'Por favor, preencha todos os campos!';
+                successMsg.style.display = 'none';
+                return;
+            }
+            
+            // Validar email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                errorMsg.style.display = 'block';
+                errorMsg.textContent = 'Por favor, insira um e-mail válido!';
+                successMsg.style.display = 'none';
+                return;
+            }
+            
+            // Validar tamanho da senha
+            if (senha.length < 6) {
+                errorMsg.style.display = 'block';
+                errorMsg.textContent = 'A senha deve ter pelo menos 6 caracteres!';
+                successMsg.style.display = 'none';
+                return;
+            }
+            
+            // Validar confirmação de senha
+            if (senha !== confirmSenha) {
+                errorMsg.style.display = 'block';
+                errorMsg.textContent = 'As senhas não coincidem!';
+                successMsg.style.display = 'none';
+                return;
+            }
+            
+            // Mostrar loading
+            loading.classList.add('active');
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.6';
+            errorMsg.style.display = 'none';
+            successMsg.style.display = 'none';
+            
+            // Simular delay de processamento
+            setTimeout(() => {
+                // Verificar se o perfil já existe
+                const users = JSON.parse(localStorage.getItem('fewardUsers') || '[]');
+                if (users.some(u => u.perfil === perfil)) {
+                    loading.classList.remove('active');
+                    submitBtn.disabled = false;
+                    submitBtn.style.opacity = '1';
+                    
+                    errorMsg.style.display = 'block';
+                    errorMsg.textContent = 'Este perfil já está em uso!';
+                    return;
+                }
+                
+                if (users.some(u => u.email === email)) {
+                    loading.classList.remove('active');
+                    submitBtn.disabled = false;
+                    submitBtn.style.opacity = '1';
+                    
+                    errorMsg.style.display = 'block';
+                    errorMsg.textContent = 'Este e-mail já está cadastrado!';
+                    return;
+                }
+                
+                // Salvar usuário
+                const newUser = {
+                    id: Date.now(),
+                    nome: nome,
+                    email: email,
+                    perfil: perfil,
+                    senha: senha,
+                    dataCadastro: new Date().toISOString()
+                };
+                
+                users.push(newUser);
+                localStorage.setItem('fewardUsers', JSON.stringify(users));
+                
+                // Salvar usuário como logado automaticamente após cadastro
+                setLoggedUser({
+                    id: newUser.id,
+                    nome: newUser.nome,
+                    email: newUser.email,
+                    perfil: newUser.perfil
+                });
+                
+                // Redirecionar para home.html após cadastro
+                redirectToHome();
+            }, 1000);
+        });
+        
+        // Adicionar máscara para evitar submissão com Enter nos botões sociais
+        document.querySelectorAll('.social-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+            });
+        });
+
+        // Verificar se já está logado e redirecionar automaticamente
+        window.addEventListener('load', function() {
+            const currentUser = localStorage.getItem('fewardCurrentUser');
+            if (currentUser && window.location.pathname.includes('login.html')) {
+                // Se estiver na página de login e já tiver um usuário logado, redireciona
+                redirectToHome();
+            }
+        });
+    </script>
+</body>
+</html>
